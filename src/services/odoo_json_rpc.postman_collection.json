@@ -1,0 +1,1196 @@
+{
+  "info": {
+    "name": "Odoo JSON-RPC API - 20260524",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "common.authenticate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"common\",\n    \"method\": \"authenticate\",\n    \"args\": [\n      \"odoo_db\",\n      \"admin\",\n      \"admin\",\n      {}\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "用户认证登录，返回用户 uid\n\n参数说明：\n  - db (string) [必填]: 数据库名\n  - login (string) [必填]: 用户名\n  - password (string) [必填]: 密码\n  - user_agent_env (object) [可选]: 用户代理环境信息"
+      },
+      "response": []
+    },
+    {
+      "name": "common.login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"common\",\n    \"method\": \"login\",\n    \"args\": [\n      \"odoo_db\",\n      \"admin\",\n      \"admin\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "用户登录（简化版，无 user_agent_env）\n\n参数说明：\n  - db (string) [必填]: 数据库名\n  - login (string) [必填]: 用户名\n  - password (string) [必填]: 密码"
+      },
+      "response": []
+    },
+    {
+      "name": "common.version",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"common\",\n    \"method\": \"version\",\n    \"args\": []\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "获取服务器版本信息"
+      },
+      "response": []
+    },
+    {
+      "name": "common.about",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"common\",\n    \"method\": \"about\",\n    \"args\": [\n      true\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "获取服务器信息\n\n参数说明：\n  - extended (boolean) [可选]: 是否返回扩展版本信息"
+      },
+      "response": []
+    },
+    {
+      "name": "common.set_loglevel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"common\",\n    \"method\": \"set_loglevel\",\n    \"args\": [\n      \"info\",\n      \"odoo\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "设置日志级别（已废弃）\n\n参数说明：\n  - loglevel (string) [必填]: 日志级别\n  - logger (string) [可选]: 日志记录器名称"
+      },
+      "response": []
+    },
+    {
+      "name": "db.db_exist",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"db_exist\",\n    \"args\": [\n      \"odoo_db\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "检查数据库是否存在\n\n参数说明：\n  - db_name (string) [必填]: 数据库名"
+      },
+      "response": []
+    },
+    {
+      "name": "db.list",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"list\",\n    \"args\": [\n      false\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "列出所有可用数据库\n\n参数说明：\n  - document (boolean) [可选]: 是否返回文档格式"
+      },
+      "response": []
+    },
+    {
+      "name": "db.list_lang",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"list_lang\",\n    \"args\": []\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "列出所有可用语言"
+      },
+      "response": []
+    },
+    {
+      "name": "db.server_version",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"server_version\",\n    \"args\": []\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "获取服务器版本号"
+      },
+      "response": []
+    },
+    {
+      "name": "db.list_countries",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"list_countries\",\n    \"args\": []\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "列出所有国家信息"
+      },
+      "response": []
+    },
+    {
+      "name": "db.create_database",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"create_database\",\n    \"args\": [\n      \"admin_passwd\",\n      \"new_db\",\n      false,\n      \"zh_CN\",\n      \"admin\",\n      \"admin\",\n      \"CN\",\n      \"\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "创建新数据库（需要管理员密码）\n\n参数说明：\n  - passwd (string) [必填]: 管理员密码\n  - db_name (string) [必填]: 新数据库名\n  - demo (boolean) [必填]: 是否加载演示数据\n  - lang (string) [必填]: 语言代码\n  - user_password (string) [可选]: admin用户密码\n  - login (string) [可选]: admin用户登录名\n  - country_code (string) [可选]: 国家代码\n  - phone (string) [可选]: 公司电话"
+      },
+      "response": []
+    },
+    {
+      "name": "db.duplicate_database",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"duplicate_database\",\n    \"args\": [\n      \"admin_passwd\",\n      \"odoo_db\",\n      \"odoo_db_copy\",\n      false\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "复制数据库（需要管理员密码）\n\n参数说明：\n  - passwd (string) [必填]: 管理员密码\n  - db_original_name (string) [必填]: 源数据库名\n  - db_name (string) [必填]: 新数据库名\n  - neutralize_database (boolean) [可选]: 是否中和敏感数据"
+      },
+      "response": []
+    },
+    {
+      "name": "db.drop",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"drop\",\n    \"args\": [\n      \"admin_passwd\",\n      \"old_db\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "删除数据库（需要管理员密码）\n\n参数说明：\n  - passwd (string) [必填]: 管理员密码\n  - db_name (string) [必填]: 要删除的数据库名"
+      },
+      "response": []
+    },
+    {
+      "name": "db.dump",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"dump\",\n    \"args\": [\n      \"admin_passwd\",\n      \"odoo_db\",\n      \"zip\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "备份数据库（需要管理员密码），返回 base64 编码的备份文件\n\n参数说明：\n  - passwd (string) [必填]: 管理员密码\n  - db_name (string) [必填]: 数据库名\n  - format (string) [必填]: 备份格式 (zip/custom)"
+      },
+      "response": []
+    },
+    {
+      "name": "db.restore",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"restore\",\n    \"args\": [\n      \"admin_passwd\",\n      \"restored_db\",\n      \"\",\n      false\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "恢复数据库备份（需要管理员密码）\n\n参数说明：\n  - passwd (string) [必填]: 管理员密码\n  - db_name (string) [必填]: 目标数据库名\n  - data (string) [必填]: base64 编码的备份数据\n  - copy (boolean) [可选]: 是否复制模式"
+      },
+      "response": []
+    },
+    {
+      "name": "db.rename",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"rename\",\n    \"args\": [\n      \"admin_passwd\",\n      \"old_name\",\n      \"new_name\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "重命名数据库（需要管理员密码）\n\n参数说明：\n  - passwd (string) [必填]: 管理员密码\n  - old_name (string) [必填]: 旧数据库名\n  - new_name (string) [必填]: 新数据库名"
+      },
+      "response": []
+    },
+    {
+      "name": "db.change_admin_password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"change_admin_password\",\n    \"args\": [\n      \"old_passwd\",\n      \"new_passwd\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "修改管理员密码（需要管理员密码）\n\n参数说明：\n  - passwd (string) [必填]: 当前管理员密码\n  - new_password (string) [必填]: 新管理员密码"
+      },
+      "response": []
+    },
+    {
+      "name": "db.migrate_databases",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"db\",\n    \"method\": \"migrate_databases\",\n    \"args\": [\n      \"admin_passwd\",\n      [\n        \"db1\",\n        \"db2\"\n      ]\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "批量迁移数据库（需要管理员密码）\n\n参数说明：\n  - passwd (string) [必填]: 管理员密码\n  - databases (array) [必填]: 要迁移的数据库名列表"
+      },
+      "response": []
+    },
+    {
+      "name": "object.execute_kw",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      \"odoo_db\",\n      2,\n      \"admin\",\n      \"res.partner\",\n      \"search_read\",\n      [],\n      {}\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "执行 ORM 模型方法（通用入口，调用 search_read、create 等模型方法）\n\n参数说明：\n  - db (string) [必填]: 数据库名\n  - uid (integer) [必填]: 用户ID（通过 authenticate 获取）\n  - password (string) [必填]: 用户密码\n  - model (string) [必填]: 模型名称\n  - method (string) [必填]: 要调用的模型方法\n  - args (array) [可选]: 位置参数列表\n  - kwargs (object) [可选]: 关键字参数"
+      },
+      "response": []
+    },
+    {
+      "name": "object.execute",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute\",\n    \"args\": [\n      \"odoo_db\",\n      2,\n      \"admin\",\n      \"res.partner\",\n      \"search_read\",\n      []\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "执行 ORM 模型方法（仅位置参数，推荐使用 execute_kw）\n\n参数说明：\n  - db (string) [必填]: 数据库名\n  - uid (integer) [必填]: 用户ID\n  - password (string) [必填]: 用户密码\n  - model (string) [必填]: 模型名称\n  - method (string) [必填]: 要调用的模型方法\n  - args... (varargs) [可选]: 可变位置参数"
+      },
+      "response": []
+    },
+    {
+      "name": "object.search_read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"search_read\",\n    \"args\": [\n      [\n        [\n          \"is_company\",\n          \"=\",\n          true\n        ]\n      ],\n      [\n        \"id\",\n        \"name\",\n        \"email\"\n      ],\n      0,\n      80,\n      \"name asc\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "搜索并读取记录（最常用的查询方法）\n\n参数说明：\n  - domain (array) [可选]: 搜索条件域\n  - fields (array) [可选]: 要读取的字段列表\n  - offset (integer) [可选]: 偏移量\n  - limit (integer) [可选]: 返回数量限制\n  - order (string) [可选]: 排序字段"
+      },
+      "response": []
+    },
+    {
+      "name": "object.search_count",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"search_count\",\n    \"args\": [\n      [\n        [\n          \"is_company\",\n          \"=\",\n          true\n        ]\n      ]\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "统计符合条件的记录数量\n\n参数说明：\n  - domain (array) [可选]: 搜索条件域"
+      },
+      "response": []
+    },
+    {
+      "name": "object.read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"read\",\n    \"args\": [\n      [\n        1,\n        2,\n        3\n      ],\n      [\n        \"id\",\n        \"name\",\n        \"email\"\n      ]\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "读取指定记录的字段值\n\n参数说明：\n  - ids (array) [必填]: 记录ID列表\n  - fields (array) [可选]: 要读取的字段列表"
+      },
+      "response": []
+    },
+    {
+      "name": "object.write",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"write\",\n    \"args\": [\n      [\n        1\n      ],\n      {\n        \"name\": \"新名称\",\n        \"email\": \"new@example.com\"\n      }\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "更新记录\n\n参数说明：\n  - ids (array) [必填]: 要更新的记录ID列表\n  - vals (object) [必填]: 要更新的字段-值字典"
+      },
+      "response": []
+    },
+    {
+      "name": "object.create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"create\",\n    \"args\": [\n      {\n        \"name\": \"新联系人\",\n        \"email\": \"new@example.com\"\n      }\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "创建新记录\n\n参数说明：\n  - vals (object) [必填]: 新记录的字段-值字典"
+      },
+      "response": []
+    },
+    {
+      "name": "object.unlink",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"unlink\",\n    \"args\": [\n      [\n        1,\n        2,\n        3\n      ]\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "删除记录\n\n参数说明：\n  - ids (array) [必填]: 要删除的记录ID列表"
+      },
+      "response": []
+    },
+    {
+      "name": "object.copy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"copy\",\n    \"args\": [\n      1,\n      {}\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "复制记录\n\n参数说明：\n  - id (integer) [必填]: 要复制的记录ID\n  - default (object) [可选]: 覆盖的默认值"
+      },
+      "response": []
+    },
+    {
+      "name": "object.name_search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"name_search\",\n    \"args\": [\n      \"腾讯\",\n      [],\n      \"ilike\",\n      100\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "按名称模糊搜索\n\n参数说明：\n  - name (string) [必填]: 搜索关键词\n  - args (array) [可选]: 额外的搜索条件域\n  - operator (string) [可选]: 匹配操作符 (ilike/like/=)\n  - limit (integer) [可选]: 返回数量限制"
+      },
+      "response": []
+    },
+    {
+      "name": "object.name_get",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"name_get\",\n    \"args\": [\n      [\n        1,\n        2,\n        3\n      ]\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "获取记录的显示名称\n\n参数说明：\n  - ids (array) [必填]: 记录ID列表"
+      },
+      "response": []
+    },
+    {
+      "name": "object.name_create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"name_create\",\n    \"args\": [\n      \"新公司\"\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "按名称快速创建记录（many2one 字段快速创建）\n\n参数说明：\n  - name (string) [必填]: 记录名称"
+      },
+      "response": []
+    },
+    {
+      "name": "object.default_get",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"default_get\",\n    \"args\": [\n      [\n        \"name\",\n        \"type\",\n        \"user_id\"\n      ]\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "获取字段的默认值\n\n参数说明：\n  - fields_list (array) [必填]: 字段名列表"
+      },
+      "response": []
+    },
+    {
+      "name": "object.fields_get",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"fields_get\",\n    \"args\": [\n      [],\n      [\n        \"string\",\n        \"type\",\n        \"required\",\n        \"readonly\",\n        \"domain\"\n      ]\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "获取模型的字段定义信息\n\n参数说明：\n  - fields (array) [可选]: 要获取的字段列表，空数组获取全部\n  - attributes (array) [可选]: 要获取的字段属性列表"
+      },
+      "response": []
+    },
+    {
+      "name": "object.onchange",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"onchange\",\n    \"args\": [\n      {\n        \"partner_id\": 1\n      },\n      \"partner_id\",\n      {\n        \"partner_id\": \"\"\n      }\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "触发 onchange 事件\n\n参数说明：\n  - values (object) [必填]: 当前表单字段值\n  - field_name (string) [必填]: 触发变更的字段名\n  - field_onchange (object) [可选]: onchange 配置"
+      },
+      "response": []
+    },
+    {
+      "name": "object.read_group",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"read_group\",\n    \"args\": [\n      [],\n      [\n        \"amount_total\"\n      ],\n      [\n        \"partner_id\"\n      ],\n      0,\n      null,\n      \"partner_id\",\n      true\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "分组聚合查询\n\n参数说明：\n  - domain (array) [必填]: 搜索条件域\n  - fields (array) [必填]: 要读取的字段\n  - groupby (array) [必填]: 分组字段\n  - offset (integer) [可选]: 偏移量\n  - limit (integer) [可选]: 返回数量限制\n  - orderby (string) [可选]: 排序\n  - lazy (boolean) [可选]: 是否懒加载分组"
+      },
+      "response": []
+    },
+    {
+      "name": "object.web_search_read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"web_search_read\",\n    \"args\": [\n      [],\n      [],\n      0,\n      80,\n      \"\",\n      {}\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "Web 客户端专用搜索读取（支持更多选项）\n\n参数说明：\n  - domain (array) [可选]: 搜索条件域\n  - fields (array) [可选]: 字段列表\n  - offset (integer) [可选]: 偏移量\n  - limit (integer) [可选]: 限制\n  - order (string) [可选]: 排序\n  - context (object) [可选]: 上下文"
+      },
+      "response": []
+    },
+    {
+      "name": "object.web_read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"web_read\",\n    \"args\": [\n      [\n        1,\n        2\n      ],\n      {\n        \"specification\": {}\n      }\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "Web 客户端专用读取\n\n参数说明：\n  - ids (array) [必填]: 记录ID列表\n  - fields (array) [可选]: 字段列表"
+      },
+      "response": []
+    },
+    {
+      "name": "object.web_read_group",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"web_read_group\",\n    \"args\": [\n      [],\n      [],\n      [],\n      null,\n      0,\n      \"\",\n      true\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "Web 客户端专用分组查询\n\n参数说明：\n  - domain (array) [必填]: 搜索条件域\n  - fields (array) [必填]: 字段\n  - groupby (array) [必填]: 分组字段\n  - limit (integer) [可选]: 限制\n  - offset (integer) [可选]: 偏移量\n  - orderby (string) [可选]: 排序\n  - lazy (boolean) [可选]: 是否懒加载"
+      },
+      "response": []
+    },
+    {
+      "name": "object.web_save",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"web_save\",\n    \"args\": [\n      null,\n      {\n        \"name\": \"新记录\"\n      },\n      {}\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "Web 客户端专用保存（支持嵌套写入）\n\n参数说明：\n  - id (integer) [可选]: 记录ID（None 为新建）\n  - vals (object) [必填]: 要保存的字段值\n  - specification (object) [可选]: 字段规格"
+      },
+      "response": []
+    },
+    {
+      "name": "object.get_views",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"get_views\",\n    \"args\": [\n      [\n        [\n          false,\n          \"list\"\n        ],\n        [\n          false,\n          \"form\"\n        ]\n      ],\n      {\n        \"toolbar\": true,\n        \"load_filters\": true\n      }\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "获取模型的视图定义\n\n参数说明：\n  - views (array) [必填]: 视图列表，格式：[(view_id, view_type)]\n  - options (object) [可选]: 选项"
+      },
+      "response": []
+    },
+    {
+      "name": "object.load_views",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"load_views\",\n    \"args\": [\n      [\n        [\n          false,\n          \"list\"\n        ],\n        [\n          false,\n          \"form\"\n        ]\n      ],\n      {}\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "加载模型的所有视图定义\n\n参数说明：\n  - views (array) [必填]: 视图列表\n  - options (object) [可选]: 选项"
+      },
+      "response": []
+    },
+    {
+      "name": "object.export_data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"export_data\",\n    \"args\": [\n      [\n        \"name\",\n        \"email\",\n        \"phone\"\n      ],\n      false\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "导出记录数据\n\n参数说明：\n  - fields (array) [必填]: 要导出的字段列表\n  - raw_data (boolean) [可选]: 是否导出原始数据"
+      },
+      "response": []
+    },
+    {
+      "name": "object.import_data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"import_data\",\n    \"args\": [\n      [\n        \"name\",\n        \"email\"\n      ],\n      [\n        [\n          \"测试公司\",\n          \"test@example.com\"\n        ]\n      ],\n      {\n        \"headers\": true,\n        \"quoting\": \"\\\"\",\n        \"separator\": \",\"\n      }\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "导入记录数据\n\n参数说明：\n  - fields (array) [必填]: 字段映射列表\n  - data (array) [必填]: 要导入的数据行列表\n  - options (object) [可选]: 导入选项"
+      },
+      "response": []
+    },
+    {
+      "name": "object.check_access_rights",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"check_access_rights\",\n    \"args\": [\n      \"write\",\n      true\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "检查用户对模型的操作权限\n\n参数说明：\n  - operation (string) [必填]: 操作类型 (read/write/create/unlink)\n  - raise_exception (boolean) [可选]: 是否无权限时抛出异常"
+      },
+      "response": []
+    },
+    {
+      "name": "object.check_access_rule",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"check_access_rule\",\n    \"args\": [\n      \"read\",\n      []\n    ]\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8069/jsonrpc",
+          "host": [
+            "http://localhost:8069/jsonrpc"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "description": "检查用户对特定记录的操作权限\n\n参数说明：\n  - operation (string) [必填]: 操作类型 (read/write/create/unlink)\n  - ids (array) [可选]: 记录ID（可选）"
+      },
+      "response": []
+    }
+  ]
+}
