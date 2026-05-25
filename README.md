@@ -578,4 +578,4 @@ To ensure a healthy and welcoming community, we adhere to the following standard
   <span style="vertical-align: middle;">License</span>
 </h2>
 
-MIT © [whybe](LICENSE)
+LGPL-3.0 © [mucaijia](LICENSE)
